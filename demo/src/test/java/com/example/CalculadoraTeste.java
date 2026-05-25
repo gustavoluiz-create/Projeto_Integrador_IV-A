@@ -21,7 +21,7 @@ public class CalculadoraTeste{
         assertEquals(resultado_esperado, resultado);
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "[{index}] {0} - {1} = {2}")
     @CsvSource({
         "40, 13, 27",
         "-12, -6, -6",
@@ -30,6 +30,18 @@ public class CalculadoraTeste{
     })
     void testeSubtracao(int a, int b, int resultado_esperado){
         int resultado = calculadora.Subtrair(a, b);
+        assertEquals(resultado_esperado, resultado);
+    }
+
+    @ParameterizedTest(name = "[{index}] {0} x {1} = {2}")
+    @CsvSource({
+        "7, 8, 56",
+        "-5, -4, 20",
+        "6, 0, 0",
+        "8, -9, -72",
+})
+    void testeMultiplicacao(int a, int b, int resultado_esperado){
+        int resultado = calculadora.Multiplicar(a, b);
         assertEquals(resultado_esperado, resultado);
     }
 }
