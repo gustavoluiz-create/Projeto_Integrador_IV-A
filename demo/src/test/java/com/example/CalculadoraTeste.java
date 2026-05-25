@@ -44,4 +44,15 @@ public class CalculadoraTeste{
         int resultado = calculadora.Multiplicar(a, b);
         assertEquals(resultado_esperado, resultado);
     }
+
+    @ParameterizedTest(name = "[{index}] {0} : {1} = {2}")
+    @CsvSource({
+        "50, 5, 10",
+        "-72, -8, 9",
+        "7, 4, 1.75",
+    })
+    void testeDivisao(double a, double b, double resultado_esperado){
+        double resultado = calculadora.Dividir(a, b);
+        assertEquals(resultado_esperado, resultado);
+    }
 }
