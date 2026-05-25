@@ -20,4 +20,16 @@ public class CalculadoraTeste{
         int resultado = calculadora.Somar(a, b);
         assertEquals(resultado_esperado, resultado);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "40, 13, 27",
+        "-12, -6, -6",
+        "0, 0, 0",
+        "-10, 15, -25"
+    })
+    void testeSubtracao(int a, int b, int resultado_esperado){
+        int resultado = calculadora.Subtrair(a, b);
+        assertEquals(resultado_esperado, resultado);
+    }
 }
