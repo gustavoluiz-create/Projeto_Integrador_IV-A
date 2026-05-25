@@ -16,6 +16,9 @@ public class Calculadora
     }
 
     public double Dividir(double a, double b){
+        if (b == 0) {
+            throw new ArithmeticException("Divisão por zero");
+        }
         return a / b;
     }
 }

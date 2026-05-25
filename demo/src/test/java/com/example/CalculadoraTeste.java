@@ -1,6 +1,7 @@
 package com.example;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -55,4 +56,12 @@ public class CalculadoraTeste{
         double resultado = calculadora.Dividir(a, b);
         assertEquals(resultado_esperado, resultado);
     }
+    @ParameterizedTest
+    @CsvSource({
+        "10, 0",
+        "-5, 0"
+    })
+    void testeDivisaoPorZero(double a, double b) {
+        assertThrows(ArithmeticException.class, () -> calculadora.Dividir(a, b));
+}
 }
