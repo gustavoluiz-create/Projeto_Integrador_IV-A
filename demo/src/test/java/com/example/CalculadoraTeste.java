@@ -3,12 +3,19 @@ package com.example;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 public class CalculadoraTeste{
 
-    Calculadora calculadora = new Calculadora();
+    private Calculadora calculadora;
+
+    @BeforeEach
+    void setup(){
+        calculadora = new Calculadora();
+    }
+    
     
     @ParameterizedTest(name = "[{index}] {0} + {1} = {2}")
     @CsvSource({
@@ -18,7 +25,7 @@ public class CalculadoraTeste{
         "6, -3, 3"
     })
     void testeSoma(int a, int b, int resultado_esperado){
-        int resultado = calculadora.Somar(a, b);
+        int resultado = calculadora.somar(a, b);
         assertEquals(resultado_esperado, resultado);
     }
 
@@ -30,7 +37,7 @@ public class CalculadoraTeste{
         "-10, 15, -25"
     })
     void testeSubtracao(int a, int b, int resultado_esperado){
-        int resultado = calculadora.Subtrair(a, b);
+        int resultado = calculadora.subtrair(a, b);
         assertEquals(resultado_esperado, resultado);
     }
 
@@ -42,7 +49,7 @@ public class CalculadoraTeste{
         "8, -9, -72",
 })
     void testeMultiplicacao(int a, int b, int resultado_esperado){
-        int resultado = calculadora.Multiplicar(a, b);
+        int resultado = calculadora.multiplicar(a, b);
         assertEquals(resultado_esperado, resultado);
     }
 
@@ -53,8 +60,8 @@ public class CalculadoraTeste{
         "7, 4, 1.75",
     })
     void testeDivisao(double a, double b, double resultado_esperado){
-        double resultado = calculadora.Dividir(a, b);
-        assertEquals(resultado_esperado, resultado);
+        double resultado = calculadora.dividir(a, b);
+        assertEquals(resultado_esperado, resultado, 0.001);
     }
     @ParameterizedTest
     @CsvSource({
@@ -62,6 +69,7 @@ public class CalculadoraTeste{
         "-5, 0"
     })
     void testeDivisaoPorZero(double a, double b) {
-        assertThrows(ArithmeticException.class, () -> calculadora.Dividir(a, b));
+        assertThrows(ArithmeticException.class,
+             () -> calculadora.dividir(a, b));
 }
 }
